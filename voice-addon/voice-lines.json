@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "locale": "en-US",
+  "scene": "First Friday",
+  "lines": {
+    "intro-dad-voicemail": {
+      "speaker": "Dad",
+      "voice": "dad",
+      "subtitle": "I need somebody on the far end of this table, bud. Call when you’re free.",
+      "file": "clips/intro-dad-voicemail.mp3",
+      "durationMs": 4848
+    },
+    "intro-miles-year": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom? Please tell me what year it is.",
+      "file": "clips/intro-miles-year.mp3",
+      "durationMs": 2352
+    },
+    "intro-mom-morning": {
+      "speaker": "Mom",
+      "voice": "mom",
+      "subtitle": "Well, good morning to you, too.",
+      "file": "clips/intro-mom-morning.mp3",
+      "durationMs": 2640
+    },
+    "intro-miles-homework": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, I’m not going to school today. I’ll stay here and do my homework. I promise.",
+      "file": "clips/intro-miles-homework.mp3",
+      "durationMs": 5688
+    },
+    "intro-mom-friday": {
+      "speaker": "Mom",
+      "voice": "mom",
+      "subtitle": "Homework? On a Friday?",
+      "file": "clips/intro-mom-friday.mp3",
+      "durationMs": 2064
+    },
+    "intro-mom-check": {
+      "speaker": "Mom",
+      "voice": "mom",
+      "subtitle": "Okay, sweetheart. I’ll call the school. I’m checking on you at lunch.",
+      "file": "clips/intro-mom-check.mp3",
+      "durationMs": 5016
+    },
+    "intro-miles-ten": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Eight. I’m eight. Ten dollars cash. No bank account.",
+      "file": "clips/intro-miles-ten.mp3",
+      "durationMs": 3216
+    },
+    "intro-miles-quarter": {
+      "speaker": "Miles (thought)",
+      "voice": "inner",
+      "subtitle": "And yesterday you could buy a bitcoin for about a quarter.",
+      "file": "clips/intro-miles-quarter.mp3",
+      "durationMs": 4296
+    },
+    "intro-miles-pencil": {
+      "speaker": "Miles (thought)",
+      "voice": "inner",
+      "subtitle": "Mom still puts the pencil behind her ear.",
+      "file": "clips/intro-miles-pencil.mp3",
+      "durationMs": 3048
+    },
+    "d0001-paid-chores": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, do you know anybody who'd pay me to help with something?",
+      "file": "clips/d0001-paid-chores.mp3",
+      "durationMs": 3600
+    },
+    "d0001-tell-dad": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Dad, yesterday I was twenty-four. I know how that sounds.",
+      "file": "clips/d0001-tell-dad.mp3",
+      "durationMs": 4728
+    },
+    "d0001-tell-mom": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, when I went to sleep it was 2026. How am I eight again?",
+      "file": "clips/d0001-tell-mom.mp3",
+      "durationMs": 4800
+    },
+    "d0002-one-strand": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "I'll take this string. Wait, Mrs. Vega, look at that plug.",
+      "file": "clips/d0002-one-strand.mp3",
+      "durationMs": 4008
+    },
+    "d0002-split-job": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Can we save half for Tess? She'll be home after school.",
+      "file": "clips/d0002-split-job.mp3",
+      "durationMs": 3984
+    },
+    "d0002-book-saturday": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Could I come back Saturday? I promised Mom I'd do my homework.",
+      "file": "clips/d0002-book-saturday.mp3",
+      "durationMs": 4296
+    },
+    "d0002-musk": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Dad, by 2026 Elon Musk will be one of the richest people in the world.",
+      "file": "clips/d0002-musk.mp3",
+      "durationMs": 5304
+    },
+    "d0002-voicemail": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "You said you needed somebody on the far end of the table. I still remember how you said it.",
+      "file": "clips/d0002-voicemail.mp3",
+      "durationMs": 5232
+    },
+    "d0002-sit-dad": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Can you just sit here with me for a minute?",
+      "file": "clips/d0002-sit-dad.mp3",
+      "durationMs": 2592
+    },
+    "d0002-calendar": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Look, Mom. That's today's date. I remember a whole life after that.",
+      "file": "clips/d0002-calendar.mp3",
+      "durationMs": 4464
+    },
+    "d0002-apartment": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "I had this little apartment. Two flights up. I can still hear the dryer.",
+      "file": "clips/d0002-apartment.mp3",
+      "durationMs": 4512
+    },
+    "d0002-quiet-minute": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Could you leave the door open? I just need a minute.",
+      "file": "clips/d0002-quiet-minute.mp3",
+      "durationMs": 3144
+    },
+    "d0003-finish-homework": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "I did the back, too. Look.",
+      "file": "clips/d0003-finish-homework.mp3",
+      "durationMs": 1944
+    },
+    "d0003-hard-problem": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "How did you get from this line to that one?",
+      "file": "clips/d0003-hard-problem.mp3",
+      "durationMs": 2736
+    },
+    "d0003-blank-page": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, the page is still blank. I kept trying to start.",
+      "file": "clips/d0003-blank-page.mp3",
+      "durationMs": 4032
+    },
+    "d0004-bakery": {
+      "speaker": "Miles (thought)",
+      "voice": "inner",
+      "subtitle": "Rosa's customers always called about the hours. I could put them right here.",
+      "file": "clips/d0004-bakery.mp3",
+      "durationMs": 5448
+    },
+    "d0005-corner": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Walk with me to the corner? I want to hear which one of our shoes squeaks.",
+      "file": "clips/d0005-corner.mp3",
+      "durationMs": 4560
+    },
+    "d0005-draw": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Bring your pencils. I've got a clean side we can draw on.",
+      "file": "clips/d0005-draw.mp3",
+      "durationMs": 3912
+    },
+    "d0005-sunday": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Sunday. I'll call you. You can pick the time.",
+      "file": "clips/d0005-sunday.mp3",
+      "durationMs": 3168
+    },
+    "d0006-lift": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "I've got this end, Dad. Ready?",
+      "file": "clips/d0006-lift.mp3",
+      "durationMs": 2400
+    },
+    "d0006-brace": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "What if the brace went across like this?",
+      "file": "clips/d0006-brace.mp3",
+      "durationMs": 2880
+    },
+    "d0006-wait": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Can you give me another minute, Dad?",
+      "file": "clips/d0006-wait.mp3",
+      "durationMs": 2544
+    },
+    "d0007-link-mom": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, could we use your account for one dollar? I've got the cash right here.",
+      "file": "clips/d0007-link-mom.mp3",
+      "durationMs": 4656
+    },
+    "d0007-link-dad": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Dad, could we try it with one dollar? I'll give you mine.",
+      "file": "clips/d0007-link-dad.mp3",
+      "durationMs": 4056
+    },
+    "d0007-radio": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Dad, how did you get that radio working again?",
+      "file": "clips/d0007-radio.mp3",
+      "durationMs": 3360
+    },
+    "d0007-walk": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Can we go for a walk tomorrow? Just us?",
+      "file": "clips/d0007-walk.mp3",
+      "durationMs": 2952
+    },
+    "d0007-set-table": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, where do the good napkins go?",
+      "file": "clips/d0007-set-table.mp3",
+      "durationMs": 2520
+    },
+    "d0008-buy": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Okay. Just the one dollar.",
+      "file": "clips/d0008-buy.mp3",
+      "durationMs": 2016
+    },
+    "d0008-hold-cash-bank": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Let's leave it there tonight. I want to think.",
+      "file": "clips/d0008-hold-cash-bank.mp3",
+      "durationMs": 3216
+    },
+    "d0008-return-cash": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Actually, could I have the dollar back?",
+      "file": "clips/d0008-return-cash.mp3",
+      "durationMs": 2712
+    },
+    "d0008-paper": {
+      "speaker": "Miles (thought)",
+      "voice": "inner",
+      "subtitle": "Let's see what one dollar would do on paper.",
+      "file": "clips/d0008-paper.mp3",
+      "durationMs": 2976
+    },
+    "d0008-call-tess": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Hey, Tess. What time Sunday works for you?",
+      "file": "clips/d0008-call-tess.mp3",
+      "durationMs": 3216
+    },
+    "d0008-napkin": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Here, Mrs. Vega. We saved you a place.",
+      "file": "clips/d0008-napkin.mp3",
+      "durationMs": 3024
+    },
+    "d0008-beside-dad": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Can I sit by you, Dad? Tell me about the radio.",
+      "file": "clips/d0008-beside-dad.mp3",
+      "durationMs": 3768
+    },
+    "d0009-predict": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Watch the porch star. When it hits eight, it'll go out.",
+      "file": "clips/d0009-predict.mp3",
+      "durationMs": 3360
+    },
+    "d0009-bulb": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Here's a spare bulb, just in case.",
+      "file": "clips/d0009-bulb.mp3",
+      "durationMs": 2952
+    },
+    "d0010-sit-mom": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Could you stay till I get sleepy, Mom?",
+      "file": "clips/d0010-sit-mom.mp3",
+      "durationMs": 2856
+    },
+    "d0010-call-dad": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Dad? Come back a second.",
+      "file": "clips/d0010-call-dad.mp3",
+      "durationMs": 1968
+    },
+    "d0010-note": {
+      "speaker": "Miles (thought)",
+      "voice": "inner",
+      "subtitle": "Write it down while you still remember the sound of his voice.",
+      "file": "clips/d0010-note.mp3",
+      "durationMs": 4248
+    },
+    "d0010-see-dad": {
+      "speaker": "Miles",
+      "voice": "child",
+      "subtitle": "Mom, could you ask Dad to come up?",
+      "file": "clips/d0010-see-dad.mp3",
+      "durationMs": 2376
+    },
+    "reply-dad-musk": {
+      "speaker": "Dad",
+      "voice": "dad",
+      "subtitle": "The Tesla guy? How rich is rich?",
+      "file": "clips/reply-dad-musk.mp3",
+      "durationMs": 2664
+    },
+    "reply-mom-approved": {
+      "speaker": "Mom",
+      "voice": "mom",
+      "subtitle": "One dollar. Sit here with me so you can see where it goes.",
+      "file": "clips/reply-mom-approved.mp3",
+      "durationMs": 3528
+    },
+    "reply-mom-declined": {
+      "speaker": "Mom",
+      "voice": "mom",
+      "subtitle": "Let's try it on paper first. Remember that worksheet?",
+      "file": "clips/reply-mom-declined.mp3",
+      "durationMs": 3744
+    },
+    "reply-dad-approved": {
+      "speaker": "Dad",
+      "voice": "dad",
+      "subtitle": "All right, bud. One dollar. Watch the balance with me.",
+      "file": "clips/reply-dad-approved.mp3",
+      "durationMs": 3816
+    },
+    "reply-dad-declined": {
+      "speaker": "Dad",
+      "voice": "dad",
+      "subtitle": "Let's leave my account out of it tonight, bud.",
+      "file": "clips/reply-dad-declined.mp3",
+      "durationMs": 3288
+    },
+    "reply-dad-table": {
+      "speaker": "Dad",
+      "voice": "dad",
+      "subtitle": "I could've used you on the far end of that table, bud.",
+      "file": "clips/reply-dad-table.mp3",
+      "durationMs": 3360
+    }
+  },
+  "opening": [
+    {
+      "cue": "voicemail-2026",
+      "lineId": "intro-dad-voicemail"
+    },
+    {
+      "cue": "mirror",
+      "lineId": "intro-miles-year"
+    },
+    {
+      "cue": "doorway",
+      "lineId": "intro-mom-morning"
+    },
+    {
+      "cue": "stay-home",
+      "lineId": "intro-miles-homework"
+    },
+    {
+      "cue": "friday-smile",
+      "lineId": "intro-mom-friday"
+    },
+    {
+      "cue": "sees-shaking-hands",
+      "lineId": "intro-mom-check"
+    },
+    {
+      "cue": "cash-count",
+      "lineId": "intro-miles-ten"
+    },
+    {
+      "cue": "previous-close",
+      "lineId": "intro-miles-quarter"
+    },
+    {
+      "cue": "recognition",
+      "lineId": "intro-miles-pencil"
+    }
+  ],
+  "choices": [
+    {
+      "slot": "D0001",
+      "variant": "All",
+      "choiceLabel": "Ask about paid chores",
+      "lineIds": [
+        "d0001-paid-chores"
+      ]
+    },
+    {
+      "slot": "D0001",
+      "variant": "All",
+      "choiceLabel": "Tell Dad about 2026",
+      "lineIds": [
+        "d0001-tell-dad"
+      ]
+    },
+    {
+      "slot": "D0001",
+      "variant": "All",
+      "choiceLabel": "Tell Mom about 2026",
+      "lineIds": [
+        "d0001-tell-mom"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Work lead",
+      "choiceLabel": "Untangle one strand",
+      "lineIds": [
+        "d0002-one-strand"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Work lead",
+      "choiceLabel": "Share the job with Tess",
+      "lineIds": [
+        "d0002-split-job"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Work lead",
+      "choiceLabel": "Book Saturday instead",
+      "lineIds": [
+        "d0002-book-saturday"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Dad knows first",
+      "choiceLabel": "Tell Dad about Elon Musk in 2026",
+      "lineIds": [
+        "d0002-musk"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Dad knows first",
+      "choiceLabel": "Describe the old voicemail",
+      "lineIds": [
+        "d0002-voicemail"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Dad knows first",
+      "choiceLabel": "Ask him to sit with you",
+      "lineIds": [
+        "d0002-sit-dad"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Mom knows first",
+      "choiceLabel": "Show her the calendar",
+      "lineIds": [
+        "d0002-calendar"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Mom knows first",
+      "choiceLabel": "Tell her about the old apartment",
+      "lineIds": [
+        "d0002-apartment"
+      ]
+    },
+    {
+      "slot": "D0002",
+      "variant": "Mom knows first",
+      "choiceLabel": "Ask for a quiet minute",
+      "lineIds": [
+        "d0002-quiet-minute"
+      ]
+    },
+    {
+      "slot": "D0003",
+      "variant": "All",
+      "choiceLabel": "Finish both sides",
+      "lineIds": [
+        "d0003-finish-homework"
+      ]
+    },
+    {
+      "slot": "D0003",
+      "variant": "All",
+      "choiceLabel": "Show the hard problem",
+      "lineIds": [
+        "d0003-hard-problem"
+      ]
+    },
+    {
+      "slot": "D0003",
+      "variant": "All",
+      "choiceLabel": "Admit the page is blank",
+      "lineIds": [
+        "d0003-blank-page"
+      ]
+    },
+    {
+      "slot": "D0004",
+      "variant": "Usual",
+      "choiceLabel": "Sketch a bakery homepage",
+      "lineIds": [
+        "d0004-bakery"
+      ]
+    },
+    {
+      "slot": "D0004",
+      "variant": "Usual",
+      "choiceLabel": "Copy the Bitcoin quote",
+      "lineIds": []
+    },
+    {
+      "slot": "D0004",
+      "variant": "Either version",
+      "choiceLabel": "Print Tess’s star map",
+      "lineIds": []
+    },
+    {
+      "slot": "D0004",
+      "variant": "Quiet",
+      "choiceLabel": "Find a library book",
+      "lineIds": []
+    },
+    {
+      "slot": "D0004",
+      "variant": "Quiet",
+      "choiceLabel": "Make Mom a calendar",
+      "lineIds": []
+    },
+    {
+      "slot": "D0005",
+      "variant": "All",
+      "choiceLabel": "Walk to the corner",
+      "lineIds": [
+        "d0005-corner"
+      ]
+    },
+    {
+      "slot": "D0005",
+      "variant": "All",
+      "choiceLabel": "Invite her to draw",
+      "lineIds": [
+        "d0005-draw"
+      ]
+    },
+    {
+      "slot": "D0005",
+      "variant": "All",
+      "choiceLabel": "Promise a Sunday call",
+      "lineIds": [
+        "d0005-sunday"
+      ]
+    },
+    {
+      "slot": "D0006",
+      "variant": "All",
+      "choiceLabel": "Lift with Dad",
+      "lineIds": [
+        "d0006-lift"
+      ]
+    },
+    {
+      "slot": "D0006",
+      "variant": "All",
+      "choiceLabel": "Draw a new brace",
+      "lineIds": [
+        "d0006-brace"
+      ]
+    },
+    {
+      "slot": "D0006",
+      "variant": "All",
+      "choiceLabel": "Ask him to wait",
+      "lineIds": [
+        "d0006-wait"
+      ]
+    },
+    {
+      "slot": "D0007",
+      "variant": "Usual",
+      "choiceLabel": "Ask Mom to link a dollar",
+      "lineIds": [
+        "d0007-link-mom"
+      ]
+    },
+    {
+      "slot": "D0007",
+      "variant": "Usual",
+      "choiceLabel": "Ask Dad to link a dollar",
+      "lineIds": [
+        "d0007-link-dad"
+      ]
+    },
+    {
+      "slot": "D0007",
+      "variant": "Usual",
+      "choiceLabel": "Keep the dollar private",
+      "lineIds": []
+    },
+    {
+      "slot": "D0007",
+      "variant": "Star map + walk",
+      "choiceLabel": "Ask about fixing the radio",
+      "lineIds": [
+        "d0007-radio"
+      ]
+    },
+    {
+      "slot": "D0007",
+      "variant": "Star map + walk",
+      "choiceLabel": "Plan a walk with Dad",
+      "lineIds": [
+        "d0007-walk"
+      ]
+    },
+    {
+      "slot": "D0007",
+      "variant": "Star map + walk",
+      "choiceLabel": "Help Mom set the table",
+      "lineIds": [
+        "d0007-set-table"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Funded",
+      "choiceLabel": "Buy one dollar of BTC",
+      "lineIds": [
+        "d0008-buy"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Funded",
+      "choiceLabel": "Leave the dollar at the bank",
+      "lineIds": [
+        "d0008-hold-cash-bank"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Funded",
+      "choiceLabel": "Return the dollar to cash",
+      "lineIds": [
+        "d0008-return-cash"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Paper and cash",
+      "choiceLabel": "Track a pretend dollar",
+      "lineIds": [
+        "d0008-paper"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Paper and cash",
+      "choiceLabel": "Earmark a dollar",
+      "lineIds": []
+    },
+    {
+      "slot": "D0008",
+      "variant": "Paper and cash",
+      "choiceLabel": "Close the price page",
+      "lineIds": []
+    },
+    {
+      "slot": "D0008",
+      "variant": "Family evening",
+      "choiceLabel": "Call Tess about Sunday",
+      "lineIds": [
+        "d0008-call-tess"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Family evening",
+      "choiceLabel": "Bring Vega a napkin",
+      "lineIds": [
+        "d0008-napkin"
+      ]
+    },
+    {
+      "slot": "D0008",
+      "variant": "Family evening",
+      "choiceLabel": "Set a place beside Dad",
+      "lineIds": [
+        "d0008-beside-dad"
+      ]
+    },
+    {
+      "slot": "D0009",
+      "variant": "All",
+      "choiceLabel": "Tell the dinner table",
+      "lineIds": [
+        "d0009-predict"
+      ]
+    },
+    {
+      "slot": "D0009",
+      "variant": "All",
+      "choiceLabel": "Seal a dated prediction",
+      "lineIds": []
+    },
+    {
+      "slot": "D0009",
+      "variant": "All",
+      "choiceLabel": "Fetch the spare bulb",
+      "lineIds": [
+        "d0009-bulb"
+      ]
+    },
+    {
+      "slot": "D0010",
+      "variant": "Either",
+      "choiceLabel": "Let Mom sit beside you",
+      "lineIds": [
+        "d0010-sit-mom"
+      ]
+    },
+    {
+      "slot": "D0010",
+      "variant": "Usual",
+      "choiceLabel": "Call Dad back in",
+      "lineIds": [
+        "d0010-call-dad"
+      ]
+    },
+    {
+      "slot": "D0010",
+      "variant": "Usual",
+      "choiceLabel": "Write yourself a note",
+      "lineIds": [
+        "d0010-note"
+      ]
+    },
+    {
+      "slot": "D0010",
+      "variant": "Confided in Mom",
+      "choiceLabel": "Ask to see Dad",
+      "lineIds": [
+        "d0010-see-dad"
+      ]
+    },
+    {
+      "slot": "D0010",
+      "variant": "Confided in Mom",
+      "choiceLabel": "Keep it in your notebook",
+      "lineIds": []
+    }
+  ],
+  "replies": [
+    {
+      "slot": "D0002",
+      "choiceLabel": "Tell Dad about Elon Musk in 2026",
+      "when": "the Musk line was chosen",
+      "lineId": "reply-dad-musk"
+    },
+    {
+      "slot": "D0007",
+      "choiceLabel": "Ask Mom to link a dollar",
+      "when": "Mom approved the supervised transfer",
+      "lineId": "reply-mom-approved"
+    },
+    {
+      "slot": "D0007",
+      "choiceLabel": "Ask Mom to link a dollar",
+      "when": "Mom declined the supervised transfer",
+      "lineId": "reply-mom-declined"
+    },
+    {
+      "slot": "D0007",
+      "choiceLabel": "Ask Dad to link a dollar",
+      "when": "Dad approved the supervised transfer",
+      "lineId": "reply-dad-approved"
+    },
+    {
+      "slot": "D0007",
+      "choiceLabel": "Ask Dad to link a dollar",
+      "when": "Dad declined the supervised transfer",
+      "lineId": "reply-dad-declined"
+    },
+    {
+      "slot": "D0010",
+      "choiceLabel": "Call Dad back in",
+      "when": "Miles described Dad's table voicemail at D0002",
+      "lineId": "reply-dad-table"
+    }
+  ]
+}

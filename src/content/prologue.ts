@@ -1,4 +1,8 @@
 import type { ArtCue, Line } from '../engine/types';
+import { voicedLine } from '../voice/manifest';
+
+/** A beat spoken by a voice clip: speaker and text come from the manifest. */
+const voiced = (id: string, art: ArtCue, extra: Partial<Beat> = {}): Beat => ({ ...voicedLine(id), art, ...extra });
 
 export interface Beat extends Line {
   art: ArtCue;
@@ -29,11 +33,8 @@ export const PROLOGUE: Beat[] = [
     text: 'Twenty-four. Rent is due Thursday. My knees complain on the stairs. Dad called at 9:12, and I watched it ring.',
     art: apt(),
   },
-  {
-    speaker: 'dad',
-    text: '“I need somebody on the far end of this table, bud. Call when you’re free.”',
-    art: apt({ shot: 'detail', focus: 'phone' }),
-  },
+  // cue: voicemail-2026
+  voiced('intro-dad-voicemail', apt({ shot: 'detail', focus: 'phone' })),
   {
     speaker: 'caption',
     text: 'Voicemail · Dad · 0:12',
@@ -56,18 +57,32 @@ export const PROLOGUE: Beat[] = [
     art: bed({ fx: 'knock' }),
   },
   {
-    speaker: 'mom',
-    text: 'Miles? Up and at ’em, bud. Bus in thirty.',
-    art: bed({ cast: [{ who: 'miles', at: 'bed', expr: 'scared', pose: 'sit' }] }),
-  },
-  {
+    // silence: the mirror reaction
     speaker: 'narrator',
     text: 'The mirror has an eight-year-old in it. Gap tooth. Cowlick. My hand jerks back like the glass is hot.',
     art: bed({ shot: 'reaction', focus: 'mirror', cast: [{ who: 'miles', at: 'mirror', expr: 'scared', pose: 'recoil', facing: 'right' }] }),
   },
+  // cue: mirror
+  voiced('intro-miles-year', bed({ shot: 'reaction', focus: 'mirror', cast: [{ who: 'miles', at: 'mirror', expr: 'worried', pose: 'idle', facing: 'right' }] })),
+  // cue: doorway
+  voiced('intro-mom-morning', bed({
+    shot: 'reaction', focus: 'mom',
+    cast: [
+      { who: 'miles', at: 'center', expr: 'worried', pose: 'idle', facing: 'right' },
+      { who: 'mom', at: 'doorway', expr: 'smile', pose: 'lean', facing: 'left' },
+    ],
+  })),
+  // cue: recognition
+  voiced('intro-miles-pencil', bed({
+    shot: 'reaction', focus: 'mom',
+    cast: [
+      { who: 'miles', at: 'center', expr: 'soft', pose: 'idle', facing: 'right' },
+      { who: 'mom', at: 'doorway', expr: 'smile', pose: 'lean', facing: 'left' },
+    ],
+  })),
+  // cue: stay-home
   {
-    speaker: 'miles',
-    text: 'Mom, I’m not going to school today. I’ll stay here and do my homework. I promise.',
+    ...voicedLine('intro-miles-homework'),
     art: bed({
       cast: [
         { who: 'miles', at: 'center', expr: 'worried', pose: 'idle', facing: 'right' },
@@ -75,9 +90,9 @@ export const PROLOGUE: Beat[] = [
       ],
     }),
   },
+  // cue: friday-smile
   {
-    speaker: 'mom',
-    text: 'Homework? On a Friday?',
+    ...voicedLine('intro-mom-friday'),
     art: bed({
       shot: 'reaction', focus: 'mom',
       cast: [
@@ -88,7 +103,8 @@ export const PROLOGUE: Beat[] = [
   },
   {
     speaker: 'narrator',
-    text: 'Then she really looks at me. Her smile goes careful.',
+    // silence: Mom notices his hands
+    text: 'Then she sees my hands. They’re shaking. Her smile goes careful.',
     art: bed({
       shot: 'reaction', focus: 'mom',
       cast: [
@@ -97,9 +113,9 @@ export const PROLOGUE: Beat[] = [
       ],
     }),
   },
+  // cue: sees-shaking-hands
   {
-    speaker: 'mom',
-    text: 'Okay, bud. I’ll call the school. And I’ll come check on you at lunch.',
+    ...voicedLine('intro-mom-check'),
     art: bed({
       cast: [
         { who: 'miles', at: 'center', expr: 'worried', pose: 'idle', facing: 'right' },
@@ -122,7 +138,7 @@ export const PROLOGUE: Beat[] = [
   },
   {
     speaker: 'narrator',
-    text: 'Yesterday’s Bitcoin close: twenty-five and a half cents.',
+    text: 'Yesterday’s Bitcoin close, Thursday, December 2: $0.2550.',
     computer: 'pc-morning',
     art: {
       room: 'kitchen', light: 'morning', shot: 'detail', focus: 'monitor',
@@ -133,14 +149,26 @@ export const PROLOGUE: Beat[] = [
       props: ['mug', 'invoices'],
     },
   },
+  // cue: previous-close (inner voice, mouth still)
+  voiced('intro-miles-quarter', {
+    room: 'kitchen', light: 'morning', shot: 'reaction', focus: 'miles',
+    cast: [
+      { who: 'dad', at: 'table-far', expr: 'neutral', pose: 'hold', facing: 'left' },
+      { who: 'miles', at: 'pc', expr: 'thinking', pose: 'type', facing: 'right' },
+    ],
+    props: ['mug', 'invoices'],
+  }, { computer: 'pc-morning' }),
   {
     speaker: 'narrator',
     text: 'Back upstairs I tip out the coffee can on my desk. A five. Ones. I count them twice.',
     art: bed({ cast: [{ who: 'miles', at: 'desk', expr: 'thinking', pose: 'hold', facing: 'left' }], props: ['worksheet', 'cash'] }),
   },
+  // cue: cash-count
+  voiced('intro-miles-ten', bed({ shot: 'reaction', focus: 'miles', cast: [{ who: 'miles', at: 'desk', expr: 'neutral', pose: 'hold', facing: 'left' }], props: ['worksheet', 'cash'] })),
   {
     speaker: 'miles',
-    text: 'Eight. Ten dollars. No bank account. And I remember what happens next.',
-    art: bed({ shot: 'reaction', focus: 'miles', cast: [{ who: 'miles', at: 'desk', expr: 'neutral', pose: 'hold', facing: 'left' }], props: ['worksheet', 'cash'] }),
+    thought: true,
+    text: 'And I remember what happens next.',
+    art: bed({ shot: 'reaction', focus: 'miles', cast: [{ who: 'miles', at: 'desk', expr: 'thinking', pose: 'hold', facing: 'left' }], props: ['worksheet', 'cash'] }),
   },
 ];

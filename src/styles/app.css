@@ -237,6 +237,7 @@ details.analytics summary { cursor: pointer; font-weight: 700; color: var(--navy
   position: absolute; inset: auto 12px 12px 12px; z-index: 4;
   background: rgba(28, 42, 74, 0.94); color: #f6efe2; border-radius: 20px; padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
   box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  max-height: calc(100% - 24px); overflow-y: auto; overscroll-behavior: contain;
 }
 .title-card h1 { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.05; margin: 0 0 4px; }
 .title-card h1 span { color: var(--amber); }
@@ -330,9 +331,53 @@ details.analytics summary { cursor: pointer; font-weight: 700; color: var(--navy
 
 @media (min-width: 600px) {
   body { display: grid; place-items: center; }
-  #app { border-radius: 24px; height: min(100dvh, 920px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+  #app { width: 100%; border-radius: 24px; height: min(100dvh, 920px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
 }
 @media (max-height: 600px) {
   .line { font-size: 0.98rem; }
   .choice { padding: 8px 10px; min-height: 52px; }
 }
+
+/* ---------------------------------------------------------------- voices */
+.voice-bar {
+  position: sticky; top: -14px; z-index: 5; margin: -14px -14px 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  background: var(--navy); color: #fff; border-radius: 22px 22px 14px 14px;
+  padding: 10px 10px 10px 14px; box-shadow: 0 6px 14px rgba(20, 28, 48, 0.25);
+}
+.voice-bar[hidden] { display: none; }
+.voice-bar .vb-text { flex: 1 1 12em; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.35; }
+.voice-bar .vb-who { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.voice-bar.thought .vb-sub { font-style: italic; color: #dfe6f3; }
+.voice-bar .vb-note { color: #c9d3e6; font-size: 0.8rem; }
+.voice-bar .vb-ctl { display: flex; gap: 6px; flex: none; margin-left: auto; }
+/* Short screens: the caption scrolls inside the bar instead of pushing the choices away. */
+@media (max-height: 640px) {
+  .voice-bar .vb-sub { display: block; max-height: 4.1em; overflow-y: auto; }
+}
+.voice-bar .vb-ctl button {
+  min-width: 44px; min-height: 44px; border-radius: 12px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.14); color: #fff; font-size: 1.05rem;
+}
+.voice-bar .vb-ctl button:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+.voice-bar[data-status="playing"] .vb-who::after { content: ' ●'; color: #8fd18f; animation: pulseDot 1s ease-in-out infinite; }
+@keyframes pulseDot { 50% { opacity: 0.3; } }
+.voice-ctl { display: flex; gap: 8px; margin: 10px 0 0; }
+.voice-ctl .btn { flex: 1; }
+.voice-toggle {
+  margin: 10px auto 0; display: block; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--navy); background: transparent; color: var(--navy); font-weight: 700; font-size: 0.9rem;
+}
+.title-card .voice-toggle { color: #f6efe2; border-color: rgba(246, 239, 226, 0.7); }
+.line.voiced::before { content: '🔈'; font-size: 0.75em; margin-right: 4px; opacity: 0.5; float: right; }
+.line.speaking { background: rgba(232,163,60,0.16); border-radius: 8px; box-shadow: -4px 0 0 var(--amber); padding-left: 6px; }
+.line.thought { font-style: italic; color: var(--ink-2); }
+
+/* Talking mouth: shown only while that character's clip is playing. */
+.figure .talk { opacity: 0; }
+.stage-svg .actor.speaking .talk { animation: talkOpen 0.24s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 20%; }
+.stage-svg .actor.speaking .mouth { animation: talkClose 0.24s ease-in-out infinite alternate; }
+@keyframes talkOpen { 0% { opacity: 0; transform: scaleY(0.45); } 100% { opacity: 1; transform: scaleY(1); } }
+@keyframes talkClose { 0% { opacity: 1; } 100% { opacity: 0; } }
+:root[data-motion='reduced'] .stage-svg .actor.speaking .talk { animation-duration: 0.5s; }
+:root[data-motion='reduced'] .stage-svg .actor.speaking .mouth { animation-duration: 0.5s; }

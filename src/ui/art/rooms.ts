@@ -156,6 +156,7 @@ function kitchen(st: RoomState): RoomArt {
     // counter + sink
     `<rect x="132" y="216" width="186" height="10" fill="#e8e2d6"/><rect x="134" y="226" width="182" height="62" fill="#a77b52"/>` +
     `<g stroke="#8d6646" stroke-width="1.4"><path d="M196 226 V288 M256 226 V288"/></g><rect x="200" y="212" width="40" height="6" rx="2" fill="#b9c2c9"/><path d="M220 212 v-14 h10" stroke="#9aa5ad" stroke-width="3" fill="none"/>` +
+    (st.props.has('radio') ? `<g class="radio" transform="translate(140 196)"><rect width="34" height="20" rx="3" fill="#8a4b32" stroke="#5a2f1f" stroke-width="1"/><circle cx="10" cy="10" r="6.5" fill="#d9c8a4"/><g stroke="#8a7a5c" stroke-width="0.8">${[-4, -2, 0, 2, 4].map((d) => `<path d="M${10 + d} 4 V16"/>`).join('')}</g><rect x="20" y="5" width="10" height="4" rx="1" fill="#f2e2b0"/><circle cx="25" cy="14" r="2.4" fill="#3a2a20"/><path d="M28 0 L36 -14" stroke="#9aa5ad" stroke-width="1.2"/></g>` : '') +
     // fridge
     `<g><rect x="320" y="76" width="64" height="210" rx="6" fill="#efeee9"/><rect x="320" y="150" width="64" height="3" fill="#cfcdc4"/><rect x="374" y="96" width="4" height="40" rx="2" fill="#bdbab1"/><rect x="374" y="164" width="4" height="56" rx="2" fill="#bdbab1"/>${calendar}<circle cx="370" cy="200" r="4" fill="#c4513e"/><rect x="330" y="186" width="22" height="16" fill="#f5e7c4" transform="rotate(-6 340 194)"/></g>` +
     // PC nook (left)

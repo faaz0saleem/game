@@ -187,6 +187,9 @@ function faceSvg(who: PersonId, e: Expression, p: Palette, b: Build, adult: bool
   }
   const mouthY = kid ? r * 0.7 : r * 0.72;
   s += `<g class="mouth">${mouthSvg(r * 0.2, mouthY, kid ? 10 : 9, sp, p)}</g>`;
+  // Open-mouth shape shown only while this character's clip is actually playing.
+  const mw = kid ? 10 : 9;
+  s += `<g class="talk"><ellipse cx="${f1(r * 0.2)}" cy="${f1(mouthY + 1.2)}" rx="${f1(mw * 0.3)}" ry="${f1(mw * 0.27)}" fill="#5c2220" stroke="${p.lips}" stroke-width="1.1"/><ellipse cx="${f1(r * 0.2 + 0.4)}" cy="${f1(mouthY + 2.6)}" rx="${f1(mw * 0.17)}" ry="${f1(mw * 0.09)}" fill="#d9676a"/></g>`;
   s += `</g>`;
   return s;
 }

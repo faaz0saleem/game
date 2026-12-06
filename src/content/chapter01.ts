@@ -5,6 +5,7 @@
 import type {
   ArtCue, CastCue, Chapter, Condition, Effect, Line, Option, Outcome, PersonId, Slot, StatPath, Variant,
 } from '../engine/types';
+import { voicedLine as v } from '../voice/manifest';
 
 // ---------------------------------------------------------------------------
 // Notation helpers
@@ -60,7 +61,7 @@ const s0001: Slot = {
     options: [
       opt('work', 'Ask about paid chores', 'Could earn something today', [
         out([
-          say('miles', 'Is there any work I could do today? For money?'),
+          v('d0001-paid-chores'),
           say('dad', 'Paid chores. On a sick day.'),
           say('mom', 'If he’s well enough to work, he’s well enough for homework. Lunch, Miles. I’m checking.'),
           say('dad', 'Rosa Vega’s been fighting a box of Christmas lights since Tuesday. Tell her I sent you.'),
@@ -72,7 +73,7 @@ const s0001: Slot = {
       opt('dad', 'Tell Dad about 2026', 'Dad might hear me', [
         out([
           n('Mom leaves. I sit down across from Dad, and my voice comes out too small for what it’s carrying.'),
-          say('miles', 'Dad. I’m from 2026. I went to sleep twenty-four and woke up eight.'),
+          v('d0001-tell-dad'),
           say('dad', '…Okay.'),
           n('He caps his pen. He doesn’t laugh. He doesn’t call Mom back.'),
           say('dad', 'Then tell me something about 2026, bud.'),
@@ -83,7 +84,7 @@ const s0001: Slot = {
       opt('mom', 'Tell Mom about 2026', 'She remembers my nightmares', [
         out([
           n('I catch Mom at the door with her keys in her hand.'),
-          say('miles', 'Mom, wait. It’s not a sick day. I’m from 2026. I’m twenty-four. I came back.'),
+          v('d0001-tell-mom'),
           say('mom', 'Is this the stairs dream again? The one where you can’t find the top?'),
           n('She does remember my nightmares. That’s why she doesn’t believe me yet — and why she stays.'),
           say('mom', 'I’m calling in late. Upstairs. Show me.'),
@@ -110,11 +111,11 @@ const v0002work: Variant = {
   options: [
     opt('lights', 'Untangle the lights for $2', 'Two dollars, cold fingers', [
       out([
-        n('Forty minutes, fingers numb. Testing the strand at our outlet, I see it: the plug for our porch star, half out behind the planter, prongs bent.'),
+        n('I test the first strand at our outlet. Behind the planter, the plug for our porch star is half out, prongs bent.'),
+        v('d0002-one-strand'),
         n('In the other 2010, that star died at eight o’clock tonight.'),
-        say('miles', 'Mrs. Vega? Our star’s plug is loose.'),
         say('vega', 'Let me see. Bent prongs. Hand me that tape.'),
-        n('She straightens the prongs with her thumbnail, seats the plug and wraps it in black electrical tape. Then she counts two dollar bills into my hand.'),
+        n('She straightens the prongs with her thumbnail, seats the plug and wraps it in black electrical tape. Forty minutes of knots later, fingers numb, she counts two dollar bills into my hand.'),
         say('vega', 'Good eyes, Miles.'),
       ], [
         cash(200, 'Mrs. Vega — untangled a light strand', 'Mrs. Vega'),
@@ -125,6 +126,7 @@ const v0002work: Variant = {
     ]),
     opt('halfshare', 'Split the yard with Tess, $1', 'Tess might want company', [
       out([
+        v('d0002-split-job'),
         n('I rake the front half of Mrs. Vega’s side yard. It takes an hour, and my eight-year-old arms complain the whole time.'),
         say('vega', 'One dollar for your half. The Albers girl does her half after school. I’ll hold her dollar.'),
         n('A job with a partner. An even split. I’ve never actually had one of those.'),
@@ -136,6 +138,7 @@ const v0002work: Variant = {
     ]),
     opt('saturday', 'Book Saturday’s railing shift', 'Money later, homework now', [
       out([
+        v('d0002-book-saturday'),
         say('vega', 'Ten sharp. Bring gloves.'),
         n('No money today. But I’m back at the kitchen table by 9:30 with my worksheet, which is more than Mom expects.'),
       ], [
@@ -159,8 +162,9 @@ const v0002dad: Variant = {
   options: [
     opt('musk', 'Name a future billionaire', 'A name he can check', [
       out([
-        say('miles', 'Dad, by 2026 Elon Musk will be one of the richest people in the world.'),
-        say('dad', 'Musk. The Tesla fella? They went public this summer. Little electric roadster.'),
+        v('d0002-musk'),
+        v('reply-dad-musk'),
+        n('Tesla went public this summer — a little electric roadster. He knows the name.'),
         n('He turns over an invoice and writes: “Dec 3, 2010 — Miles: Elon Musk, one of the richest people in the world by 2026.”'),
         say('dad', 'That’s a long bet, bud. I’ll hold the receipt.'),
         n('He folds it twice and tucks it into his wallet. He doesn’t say he believes me. He dated it.'),
@@ -172,8 +176,8 @@ const v0002dad: Variant = {
     ]),
     opt('voicemail', 'Tell him about the voicemail', 'This might hurt him', [
       out([
-        say('miles', 'In 2026 you called me. I didn’t pick up. The voicemail was twelve seconds.'),
-        say('miles', '“I need somebody on the far end of this table, bud. Call when you’re free.”'),
+        n('I tell him about 2026: a call I didn’t pick up, a voicemail twelve seconds long.'),
+        v('d0002-voicemail'),
         n('Dad looks down. His hand goes flat on the wood, right where the far end wobbles.'),
         say('dad', 'Did you call back?'),
         say('miles', 'No.'),
@@ -184,6 +188,7 @@ const v0002dad: Variant = {
     ]),
     opt('sit', 'Just sit with him', 'Maybe words can wait', [
       out([
+        v('d0002-sit-dad'),
         n('I don’t say anything else. Dad slides half his toast across the table and goes back to his crossword.'),
         say('dad', 'Six letters, “come back.” …Return.'),
         n('We sit there until his coffee goes cold. Whatever this is, he’s decided it’ll keep.'),
@@ -206,6 +211,7 @@ const v0002mom: Variant = {
     opt('calendar', 'Show her the calendar', 'Dates will make it real', [
       out([
         n('I take her down to the kitchen calendar — the free one from the bank, with the covered bridge.'),
+        v('d0002-calendar'),
         say('miles', 'Grandpa Lou goes into the hospital on the fourteenth. His heart. He’s home by Christmas. He’s fine.'),
         n('Mom writes nothing down. She stares at the fourteenth like it might move.'),
         say('mom', 'If that happens, Miles, I’m going to need a minute.'),
@@ -217,8 +223,8 @@ const v0002mom: Variant = {
     ]),
     opt('apartment', 'Describe my 2026 apartment', 'She’ll hear the loneliness', [
       out([
-        say('miles', 'Third floor on Brown Street. Seven-forty a month. The stairs hurt my knees. Mustard in the fridge and a lot of pill bottles.'),
-        say('miles', 'You called on Sundays. I said I was fine.'),
+        v('d0002-apartment'),
+        n('I tell her the rest: Brown Street, seven-forty a month, mustard in the fridge, a lot of pill bottles. How she called on Sundays and I always said I was fine.'),
         n('She doesn’t ask if I’m making it up. She asks the only question that matters to her.'),
         say('mom', 'Were you? Fine?'),
         say('miles', 'No.'),
@@ -232,8 +238,8 @@ const v0002mom: Variant = {
     ]),
     opt('quiet', 'Ask for a quiet minute', 'Maybe she’ll just stay', [
       out([
-        say('miles', 'Can you just… stay a minute? I can’t explain it yet.'),
-        n('She stays. She picks up my library book and reads to herself, and every few pages she looks up to make sure I’m still here.'),
+        v('d0002-quiet-minute'),
+        n('She leaves the door open and doesn’t go far. She sits on the top stair with my library book, and every few pages she looks in to make sure I’m still here.'),
         say('mom', 'Quiet time, then. Read, draw, whatever you need. Ten minutes on the computer, too.'),
       ], [flag('quietTime'), stat('energy', 15), stat('bond.family', 1)],
       true, 'She stayed, and gave you a quiet day.',
@@ -278,6 +284,7 @@ const s0003: Slot = {
         opt('finish', 'Finish both sides now', 'Twenty minutes, no mistakes', [
           out([
             n('I do it while she eats her sandwich. Third-grade math is easy. Third-grade handwriting is not.'),
+            v('d0003-finish-homework'),
             say('mom', 'Both sides. And a job. Who are you?'),
             n('If only she knew. She laughs and signs the top.'),
           ], [stat('school', 1), stat('trust.mom', 1), stat('energy', -8), kept('homework'), lunchKept],
@@ -286,7 +293,8 @@ const s0003: Slot = {
         ]),
         opt('hard', 'Show her the hard problem', 'She likes word problems', [
           out([
-            n('Number twelve: a baker packs 46 muffins six to a box. How many boxes does she need?'),
+            n('Number twelve: a baker packs 46 muffins six to a box. Mom works it in the margin, fast.'),
+            v('d0003-hard-problem'),
             say('mom', 'Eight. You can’t leave four muffins homeless.'),
             n('We do the back side together. She’s late getting back to work and doesn’t seem to mind.'),
           ], [stat('school', 1), stat('bond.family', 1), stat('energy', -3), kept('homework'), lunchKept],
@@ -295,7 +303,7 @@ const s0003: Slot = {
         ]),
         opt('blank', 'Admit the page is blank', 'Honesty might cost me', [
           out([
-            say('miles', 'I didn’t do it. I was at Mrs. Vega’s all morning.'),
+            v('d0003-blank-page'),
             say('mom', 'You promised me homework, Miles. Not a job. Homework.'),
             n('She isn’t angry about the money. She’s angry I said “I promise” at eight o’clock and meant “maybe.”'),
           ], [stat('trust.mom', -1), broken('homework'), lunchKept],
@@ -316,6 +324,7 @@ const s0003: Slot = {
         opt('finish', 'Finish both sides for her', 'Proof I’m still her kid', [
           out([
             n('I finish both sides while the soup cools. She watches my hand more than the numbers.'),
+            v('d0003-finish-homework'),
             say('mom', 'You still hold the pencil the same. That’s something.'),
           ], [stat('school', 1), stat('trust.mom', 1), stat('energy', -8), kept('homework'), lunchKept],
           true, 'Same pencil grip. She noticed.',
@@ -323,7 +332,8 @@ const s0003: Slot = {
         ]),
         opt('hard', 'Show her the hard problem', 'She’ll sit with me', [
           out([
-            n('Number twelve. Forty-six muffins, six to a box.'),
+            n('Number twelve. Forty-six muffins, six to a box. Mom does it in her head and writes the answer.'),
+            v('d0003-hard-problem'),
             say('mom', 'Is math different in 2026?'),
             say('miles', 'Calculators are phones. Everything’s phones.'),
             n('She laughs — really laughs — for the first time today. We do the back side together.'),
@@ -333,6 +343,7 @@ const s0003: Slot = {
         ]),
         opt('blank', 'Admit the page is blank', 'She already knows why', [
           out([
+            v('d0003-blank-page'),
             say('mom', 'A kid who woke up sixteen years older gets one blank page.'),
             n('She writes a note for my teacher: “Miles was unwell. He’ll catch up Monday.” It’s the first fib she’s ever told for me.'),
           ], [stat('school', -1), forgiven('homework'), lunchKept, flag('momNoteForTeacher')],
@@ -354,12 +365,14 @@ const s0003: Slot = {
         opt('finish', 'Finish both sides now', 'Easy for a grown-up brain', [
           out([
             n('The front is already done from this morning. The back takes ten minutes.'),
+            v('d0003-finish-homework'),
             say('mom', 'Both sides before lunch is over. Okay, Mister Responsible.'),
           ], [stat('school', 1), stat('trust.mom', 1), stat('energy', -4), kept('homework'), lunchKept],
           true, 'He started early; the back was quick.',
           { when: { flag: 'homeworkStarted' }, art: react('mom', homeworkCast('smile'), { props: ['worksheet', 'sandwich'] }) }),
           out([
             n('Third-grade math is easy. Third-grade handwriting, with an eight-year-old’s hand, takes twenty slow minutes.'),
+            v('d0003-finish-homework'),
             say('mom', 'You did both sides. While I ate. Huh.'),
           ], [stat('school', 1), stat('trust.mom', 1), stat('energy', -10), kept('homework'), lunchKept],
           false, 'The math was easy; the small hand made it slow.',
@@ -367,7 +380,8 @@ const s0003: Slot = {
         ]),
         opt('hard', 'Show her the hard problem', 'She likes being asked', [
           out([
-            n('Number twelve: forty-six muffins, six to a box.'),
+            n('Number twelve: forty-six muffins, six to a box. Mom sketches the boxes in the margin.'),
+            v('d0003-hard-problem'),
             say('mom', 'Eight boxes. Nobody leaves four muffins homeless.'),
             n('She stays ten extra minutes to finish the back with me.'),
           ], [stat('school', 1), stat('bond.family', 1), stat('energy', -3), kept('homework'), lunchKept],
@@ -376,6 +390,7 @@ const s0003: Slot = {
         ]),
         opt('blank', 'Admit the page is blank', 'Honesty might cost me', [
           out([
+            v('d0003-blank-page'),
             say('mom', 'You promised, Miles. This morning. “I promise.”'),
             n('She isn’t mad about the math. She’s mad about the promise.'),
           ], [stat('trust.mom', -1), broken('homework'), lunchKept],
@@ -460,7 +475,9 @@ const s0004: Slot = {
       options: [
         opt('bakery', 'Sketch a bakery homepage', 'Basic HTML still works', [
           out([
-            n('Brightside Bakery on Wayne Avenue doesn’t have a website in 2010. I give it one in Notepad: a heading, the hours, a phone number.'),
+            n('Brightside Bakery on Wayne Avenue: Mrs. Vega ran it for thirty years, and her nephew still does. It doesn’t have a website in 2010.'),
+            v('d0004-bakery'),
+            n('I give it one in Notepad: a heading, the hours, a phone number.'),
             n('I double-click bakery.html and there it is — cream background, one cinnamon-brown heading. Ugly. Real.'),
           ], [item('bakery-sketch'), stat('skill.html', 1), flag('bakerySketch'), stat('energy', -2)],
           true, 'Old tags in a 2010 browser — it rendered.',
@@ -516,6 +533,7 @@ const s0005: Slot = {
       options: [
         opt('walk', 'Bring the map on a walk', 'She’ll find Orion first', [
           out([
+            v('d0005-corner'),
             n('We walk the block with the map held between us like a treasure map. It’s daylight; there’s nothing in the sky to find yet.'),
             say('tess', 'Orion’s the guy with the belt. There. I’m going to record what the stars sound like.'),
             say('miles', 'Stars don’t make sounds.'),
@@ -528,7 +546,8 @@ const s0005: Slot = {
         ]),
         opt('draw', 'Draw the sky together', 'Tess draws better than me', [
           out([
-            n('Tess comes over with her markers. We copy the map onto the back of an old placemat, bigger.'),
+            v('d0005-draw'),
+            n('Tess comes over with her colored pencils. We copy the map onto the clean side of an old placemat, bigger.'),
             say('tess', 'Orion looks like a guy carrying groceries.'),
             n('She does draw better than me. She adds a tiny microphone next to Orion’s belt. Mom pretends not to watch us.'),
             n('By the time Tess goes home I’ve laughed more than I did in all of 2026.'),
@@ -538,8 +557,8 @@ const s0005: Slot = {
         ]),
         opt('sunday', 'Promise a Sunday call', 'She might not wait', [
           out([
-            say('miles', 'I can’t today. Sunday? I’ll call you Sunday at two.'),
-            say('tess', 'You’d better. I’m timing you.'),
+            v('d0005-sunday'),
+            say('tess', 'Two o’clock. You’d better. I’m timing you.'),
             n('The map goes into my desk drawer, saved for Sunday.'),
           ], [...sundayPromise, stat('energy', 5), flag('mapSaved')],
           false, 'She’ll wait — she said she’s timing you.',
@@ -559,6 +578,7 @@ const s0005: Slot = {
       options: [
         opt('walk', 'Walk around the block', 'Fresh air might help', [
           out([
+            v('d0005-corner'),
             n('We walk the block. Tess holds her little silver recorder out at everything: a dog, the bus brakes, a wind chime.'),
             say('tess', 'I’m recording all of Dayton. Every sound. It’s going to take me till I’m thirty.'),
             say('tess', 'Also I raked my half of Mrs. Vega’s yard. Partners.', { flag: 'tessSharedJob' }),
@@ -569,6 +589,7 @@ const s0005: Slot = {
         ]),
         opt('draw', 'Invite her over to draw', 'Drawing is easier than talking', [
           out([
+            v('d0005-draw'),
             n('Tess draws the house across the street, every shingle. I draw a website, which she says is “a box with words.”'),
             say('tess', 'Then draw me a website for my recordings.'),
             n('So I do: “Sounds of Dayton,” in a box with words. She laughs, and so do I.'),
@@ -578,8 +599,8 @@ const s0005: Slot = {
         ]),
         opt('sunday', 'Promise a Sunday call', 'Rest now, Tess later', [
           out([
-            say('miles', 'Sunday. Two o’clock. I promise.'),
-            say('tess', 'You’d better.'),
+            v('d0005-sunday'),
+            say('tess', 'Two o’clock, then. You’d better.'),
           ], [...sundayPromise, stat('energy', 5)],
           true, 'You rested; the call is on the books.',
           { art: react('miles', [c('miles', 'phone', 'smile', 'phone', 'left'), c('mom', 'counter', 'neutral', 'idle', 'right')]) }),
@@ -609,6 +630,7 @@ const s0006: Slot = {
       options: [
         opt('help', 'Take the far end', 'He’s been waiting sixteen years', [
           out([
+            v('d0006-lift'),
             n('I take the far end. It’s heavy for eight-year-old arms, but I don’t let go.'),
             n('Dad slides a folded square of cardboard under the short leg and sets the table down level.'),
             say('dad', 'Far end. Good man.'),
@@ -621,6 +643,7 @@ const s0006: Slot = {
         opt('brace', 'Sketch him a corner brace', 'Fix it so it lasts', [
           out([
             n('I grab an invoice and draw the leg, the apron, and a steel corner brace with four screws.'),
+            v('d0006-brace'),
             say('dad', 'Huh. That’d hold. That’d hold for years.'),
             n('He tapes the sketch to the fridge. “Saturday,” he says. “You and me.”'),
           ], [stat('skill.repair', 1), stat('trust.dad', 1), stat('energy', -3), flag('braceSketch'),
@@ -631,7 +654,7 @@ const s0006: Slot = {
         ]),
         opt('wait', 'Ask him to wait', 'One minute won’t matter', [
           out([
-            say('miles', 'Can it wait a minute?'),
+            v('d0006-wait'),
             n('He waits. Of course he waits. He stands there with his hand on the table, and I hear it: call when you’re free.'),
             n('I go after one minute. It stings him anyway. It stings me more.'),
           ], [stat('trust.dad', -1), stat('energy', -8), flag('tableHelped'),
@@ -652,6 +675,7 @@ const s0006: Slot = {
       options: [
         opt('help', 'Grab the far end', 'Dad’s back is bad', [
           out([
+            v('d0006-lift'),
             n('I take the far end. It’s heavy, but I don’t let go.'),
             n('He slides a folded square of cardboard under the short leg. Level.'),
             say('dad', 'Thanks, bud. Saved my back.'),
@@ -663,6 +687,7 @@ const s0006: Slot = {
         opt('brace', 'Sketch a corner brace', 'Fix it so it lasts', [
           out([
             n('While he lifts it alone, I draw a corner brace on the back of an invoice.'),
+            v('d0006-brace'),
             say('dad', 'Where’d you learn that?'),
             say('miles', 'A video.'),
             say('dad', 'Huh. Saturday, then. You and me.'),
@@ -674,7 +699,7 @@ const s0006: Slot = {
         ]),
         opt('wait', 'Ask him to wait', 'One minute won’t matter', [
           out([
-            say('miles', 'Can it wait a minute?'),
+            v('d0006-wait'),
             n('Dad doesn’t wait. He lifts it alone, grunts, and shims the leg. He straightens up slowly, a hand on his lower back.'),
             say('dad', 'It’s fine. It’s fine.'),
             n('It’s not fine. I know exactly where this back is going by 2019.'),
@@ -691,6 +716,9 @@ const s0006: Slot = {
 // ---------------------------------------------------------------------------
 // 0007 — A purchase needs a bank (or a family on the back step)
 // ---------------------------------------------------------------------------
+const familyCast = (miles: CastCue['expr'], mom: CastCue['expr'], dad: CastCue['expr'], milesPose: CastCue['pose'] = 'idle'): CastCue[] => [
+  c('mom', 'counter', mom, 'idle', 'right'), c('dad', 'table-far', dad, 'hold', 'left'), c('miles', 'table-near', miles, milesPose, 'right'),
+];
 const bankCast: CastCue[] = [
   c('mom', 'table-side', 'neutral', 'write', 'left'), c('dad', 'table-far', 'neutral', 'hold', 'left'), c('miles', 'table-near', 'thinking', 'idle', 'right'),
 ];
@@ -706,41 +734,44 @@ const s0007: Slot = {
   id: '0007', chapter: 1, kind: 'quick', time: '2010-12-03T18:15', title: 'A bank for a dollar', next: '0008',
   variants: [
     {
-      id: 'family', priority: 10, when: { all: [{ item: 'star-map' }, { flag: 'walkedWithTess' }] }, speaker: 'narrator', location: 'backstep',
-      art: art('backstep', 'night', stepCast('smile', 'neutral', 'smile'), { props: ['star-map', 'cocoa'] }),
+      id: 'family', priority: 10, when: { all: [{ item: 'star-map' }, { flag: 'walkedWithTess' }] }, speaker: 'narrator', location: 'kitchen',
+      art: art('kitchen', 'evening', familyCast('smile', 'smile', 'smile'), { props: ['star-map', 'radio'] }),
       lines: [
-        n('After dinner Dad finds the star map in my coat pocket. “Who made this?” Ten minutes later all three of us are on the back step in our coats.'),
-        say('mom', 'There’s Orion. Rising, see? Over the Hendersons’ garage.'),
+        n('Dinner. Dad found the star map in my coat pocket and taped it to the fridge. “Who made this?” His old transistor radio is back on the counter, playing the ballgame.'),
+        say('mom', 'After we eat, that map is going out back. All of us.'),
       ],
-      prompt: 'The whole family, one step.',
+      prompt: 'The whole family, one kitchen.',
       options: [
-        opt('orion', 'Point out Orion’s belt', 'Dad taught me this once', [
+        opt('radio', 'Ask about fixing the radio', 'Dad loves explaining things', [
           out([
-            n('I trace the three stars of the belt.'),
-            say('dad', 'Three in a row. My dad showed me that on this step. Guess I showed you, too.'),
-            n('He did. In 2009. I’d forgotten until right now.'),
-          ], [stat('trust.dad', 1), stat('bond.family', 1), stat('energy', -2)],
-          true, 'He did — and he remembered it too.',
-          { art: react('dad', stepCast('smile', 'soft', 'smile', 'point'), { props: ['star-map', 'cocoa'] }) }),
+            v('d0007-radio'),
+            say('dad', 'New battery clip and a dab of solder. Most broken things just need somebody stubborn.'),
+            n('He turns it so I can see the inside. In 2026 that radio sat dead in a box in my closet. I never asked how it worked.'),
+          ], [stat('trust.dad', 1), stat('skill.repair', 1), stat('energy', -2), flag('dadRadio')],
+          true, 'He explained it twice, happily.',
+          { art: react('dad', familyCast('soft', 'smile', 'laugh', 'point'), { props: ['star-map', 'radio'] }) }),
         ]),
-        opt('tess', 'Tell them about Tess’s recordings', 'Mom likes the Albers family', [
+        opt('walk', 'Plan a walk with Dad', 'He might say yes', [
           out([
-            say('miles', 'Tess is recording every sound in Dayton. She says it’ll take till she’s thirty.'),
-            say('mom', 'She should record the train on Webster Street at night. That sound is the whole city.'),
-            n('Mom says she’ll call Mrs. Albers about a Saturday. Tess will hate how excited I am.'),
-          ], [stat('trust.mom', 1), stat('friend.tess', 1), flag('tessPlaydate'), stat('energy', -2)],
-          true, 'She does — she’s calling Mrs. Albers.',
-          { art: react('mom', stepCast('laugh', 'smile', 'smile'), { props: ['star-map', 'cocoa'] }) }),
+            v('d0007-walk'),
+            say('dad', 'Just us? …Yeah. After the brace, if there’s a brace. Before, if there isn’t.'),
+            n('He writes “WALK — M.” on the fridge calendar, under Saturday.'),
+          ], [stat('trust.dad', 1), stat('bond.family', 1), stat('energy', -2),
+            { t: 'promise', id: 'dad-walk', by: 'dad', to: 'miles', text: 'A walk tomorrow, just us', due: '2010-12-04T16:00' }],
+          true, 'He said yes and wrote it down.',
+          { art: react('dad', familyCast('smile', 'smile', 'soft'), { props: ['star-map', 'radio'] }) }),
         ]),
-        opt('listen', 'Let them talk', 'Listening might be enough', [
+        opt('table', 'Help Mom set the table', 'Small jobs, big talks', [
           out([
-            n('I don’t say anything. They talk over my head about their first apartment on Salem Avenue and the radiator that clanked.'),
+            v('d0007-set-table'),
+            say('mom', 'Top drawer. We only use them for company.'),
+            n('While I fold napkins, they talk over my head about their first apartment on Salem Avenue and the radiator that clanked.'),
             say('mom', 'We always said two kids.'),
             say('dad', 'We always said a lot of things.'),
             n('They go quiet. In my 2026 there was never a second kid. I never knew they’d wanted one.'),
           ], [stat('seed.adoption', 1), stat('bond.family', 1), stat('energy', 3), history('Mom and Dad mention they always wanted two kids.')],
           true, 'You heard something they never said in 2026.',
-          { art: react('mom', stepCast('sad', 'soft', 'soft', 'relax'), { props: ['star-map', 'cocoa'] }) }),
+          { art: react('mom', familyCast('soft', 'sad', 'soft'), { props: ['star-map', 'radio'] }) }),
         ]),
       ],
     },
@@ -755,14 +786,16 @@ const s0007: Slot = {
       options: [
         opt('mom', 'Ask Mom to link $1', 'Mom keeps the checkbook', [
           out([
-            say('miles', 'Mom, could you hold a dollar for me in the bank? I want to try something online, and you’d see every step.'),
-            say('mom', 'Supervised. You ask me before it moves. Every time.'),
+            v('d0007-link-mom'),
+            v('reply-mom-approved'),
+            n('Supervised: I ask her before it moves. Every time.'),
             n('She writes it in the register: “Miles — $1.00.” I hand her a dollar bill. The checkbook says it’s mine.'),
           ], [...link('mom'), flag('bankAskedMom', 'yes')],
           true, 'She keeps the checkbook — and she said yes.',
           { when: { stat: 'trust.mom', gte: 3 }, art: react('mom', [c('mom', 'table-side', 'soft', 'write', 'left'), c('miles', 'table-near', 'smile', 'idle', 'right'), c('dad', 'table-far', 'neutral', 'hold', 'left')], { props: ['checkbook', 'cash'] }), exhibit: 'register' }),
           out([
-            say('mom', 'Not tonight, Miles. This morning you promised me homework.'),
+            v('d0007-link-mom'),
+            v('reply-mom-declined'),
             n('The dollar stays in my pocket. It isn’t about the dollar.'),
           ], [flag('bankAskedMom', 'refused'), stat('energy', -2)],
           false, 'Mom’s trust was below 3/5 after the broken homework promise.',
@@ -770,20 +803,25 @@ const s0007: Slot = {
         ], { tags: ['Needs Mom’s trust ≥ 3/5', 'Supervised by Mom', '$1.00 cash → household'] }),
         opt('dad', 'Ask Dad to link $1', 'Dad likes a long bet', [
           out([
-            say('dad', 'This for your 2026 thing? The long bet?'),
-            say('miles', 'One dollar. You watch every step.'),
-            say('dad', 'Deal. Household account. You ask me before it moves.'),
+            v('d0007-link-dad'),
+            n('He looks at me over the paper: the long bet, the 2026 thing.'),
+            v('reply-dad-approved'),
+            n('Household account. I ask him before it moves.'),
           ], [...link('dad'), flag('bankAskedDad', 'yes')],
           true, 'He likes long bets — he’s still holding the Musk receipt.',
           { when: { all: [{ stat: 'trust.dad', gte: 3 }, { flag: 'dadReceipt' }] }, art: react('dad', [c('dad', 'table-far', 'smile', 'hold', 'left'), c('miles', 'table-near', 'smile', 'idle', 'right'), c('mom', 'table-side', 'neutral', 'write', 'left')], { props: ['newspaper', 'cash'] }), exhibit: 'register' }),
           out([
-            say('dad', 'A dollar in the bank? Sure, bud. Household account. You ask me before it moves.'),
+            v('d0007-link-dad'),
+            v('reply-dad-approved'),
+            n('Household account. I ask him before it moves.'),
             n('He doesn’t ask why. Mom raises an eyebrow and writes it in the register anyway.'),
           ], [...link('dad'), flag('bankAskedDad', 'yes')],
           true, 'He said yes without asking why.',
           { when: { stat: 'trust.dad', gte: 3 }, art: react('dad', [c('dad', 'table-far', 'smile', 'hold', 'left'), c('miles', 'table-near', 'smile', 'idle', 'right'), c('mom', 'table-side', 'neutral', 'write', 'left')], { props: ['newspaper', 'cash'] }), exhibit: 'register' }),
           out([
-            say('dad', 'Not tonight, bud. My back’s talking, and I’m not doing banking.'),
+            v('d0007-link-dad'),
+            v('reply-dad-declined'),
+            n('His back is talking tonight, and he isn’t doing banking.'),
             n('I should have grabbed the far end.'),
           ], [flag('bankAskedDad', 'refused'), stat('energy', -2)],
           false, 'Dad’s trust had slipped below 3/5 at the table.',
@@ -824,10 +862,11 @@ const s0008: Slot = {
       ],
       prompt: 'The evening is still open.',
       options: [
-        opt('call', 'Call Tess about Orion', 'She’ll want to hear it', [
+        opt('call', 'Call Tess about Sunday', 'She’ll want to hear it', [
           out([
             n('I stretch the phone cord to the back door. Tess picks up on the first ring.'),
-            say('tess', 'Hold the phone up. I want to record what Orion sounds like from your house.'),
+            v('d0008-call-tess'),
+            say('tess', 'Two. Now hold the phone up. I want to record what Orion sounds like from your house.'),
             n('I hold the phone up at the sky. Mom laughs into her cocoa.'),
           ], [stat('friend.tess', 1), flag('tessCalledOrion'), stat('energy', -2)],
           true, 'She did. She recorded it.',
@@ -836,6 +875,7 @@ const s0008: Slot = {
         opt('vega', 'Invite Mrs. Vega over', 'She’s alone tonight, probably', [
           out([
             n('Mrs. Vega comes over in her green coat with a tin of wedding cookies.'),
+            v('d0008-napkin'),
             say('vega', 'I haven’t sat on a back step since Héctor passed. Look at that. Orion.'),
           ], [stat('friend.vega', 1), flag('vegaVisiting'), stat('bond.family', 1)],
           true, 'She was alone — her husband passed two winters ago.',
@@ -843,7 +883,9 @@ const s0008: Slot = {
         ]),
         opt('dad', 'Sit close to Dad', 'He might say something', [
           out([
-            n('I scoot over until my shoulder is against Dad’s arm.'),
+            v('d0008-beside-dad'),
+            n('I scoot over until my shoulder is against Dad’s arm. He tells me about the radio, then points past the garage.'),
+            say('dad', 'Three in a row. Orion’s belt. My dad showed me that on this step.'),
             say('dad', '…You okay, bud? You’ve been somewhere else all day.'),
             n('He’s right. I was in 2026. I’m here now.'),
           ], [stat('trust.dad', 1), stat('energy', 5)],
@@ -868,6 +910,7 @@ const s0008: Slot = {
       options: [
         opt('buy', 'Buy $1 of BTC at $0.2510', 'This is the whole plan', [
           out([
+            v('d0008-buy'),
             n('I type 1.00. The preview says 3.98406374 BTC. {supervisor} reads every line before nodding.'),
             n('Click. Receipt #0001. Almost four bitcoins for one dollar, in a wallet on the family computer that only {supervisor} has the password to.'),
             say('mom', 'Four bitcoins. For a dollar. That’s the strangest thing I’ve bought all year.', { flag: 'bankAskedMom', eq: 'yes' }),
@@ -884,6 +927,7 @@ const s0008: Slot = {
         }),
         opt('leave', 'Leave it in the bank', 'Prices might dip soon', [
           out([
+            v('d0008-hold-cash-bank'),
             n('I don’t press Buy. I remember December 2010 as cheap — not exactly how cheap on which day.'),
             n('The dollar stays in the household balance, supervised and waiting.'),
           ], [flag('leftInBank')],
@@ -892,7 +936,8 @@ const s0008: Slot = {
         ], { tags: ['No order placed', '$1.00 stays in household'] }),
         opt('cash', 'Return it to cash', 'Back where I can see', [
           out([
-            n('I ask for the dollar back. {supervisor} hands me a bill and writes “returned” in the register.'),
+            v('d0008-return-cash'),
+            n('{supervisor} hands me a bill and writes “returned” in the register.'),
           ], [{ t: 'transfer', from: 'bank', to: 'cash', cents: 100, memo: 'Household balance → pocket cash' }, flag('returnedToCash')],
           true, 'One dollar, back in the coffee can.',
           { art: react('miles', clubCast) }),
@@ -912,6 +957,7 @@ const s0008: Slot = {
       options: [
         opt('paper', 'Track a paper dollar', 'Practice before real money', [
           out([
+            v('d0008-paper'),
             n('The club has a paper tracker. I enter one pretend dollar at tonight’s close.'),
             n('398,406,374 paper sats. They’ll rise and fall with the real thing, and they will never buy me anything.'),
           ], [{ t: 'paperBtc', cents: 100, memo: 'Paper dollar at the Dec 3 close' }, flag('paperTracking')],
@@ -957,7 +1003,7 @@ function starOptions(witnesses: Witnesses, vegaHere: boolean, cast: CastCue[]): 
   return [
     opt('predict', 'Predict it to the family', 'They’ll see it happen', [
       out([
-        say('miles', 'At eight o’clock, the star is going to go out.'),
+        v('d0009-predict'),
         n('Mom checks her watch. Dad crosses his arms. 8:00. 8:01. The star keeps humming.'),
         say('dad', 'Your crystal ball needs batteries, bud.'),
         n('Then I remember: the plug. Bent prongs, black tape, this morning.'),
@@ -969,7 +1015,7 @@ function starOptions(witnesses: Witnesses, vegaHere: boolean, cast: CastCue[]): 
       ], false, 'The plug repair this morning kept the star lit.',
       { when: { flag: 'plugRepaired' }, art: lit() }),
       out([
-        say('miles', 'At eight o’clock, the star is going to go out.'),
+        v('d0009-predict'),
         n('8:00. The star pops, flickers once, and goes dark.'),
         say('mom', '…Miles.'),
         say('dad', 'Lucky guess. Has to be. Right?'),
@@ -1001,19 +1047,22 @@ function starOptions(witnesses: Witnesses, vegaHere: boolean, cast: CastCue[]): 
       ], true, 'Correct, and witnessed by nobody.',
       { art: dark('miles') }),
     ]),
-    opt('spare', 'Fetch a spare plug', 'Fix it before it fails', [
+    opt('spare', 'Fetch a spare bulb', 'Fix it before it fails', [
       out([
-        n('I dig a spare plug adapter out of Dad’s garage drawer and run it out to the porch.'),
-        say('vega', 'Belt and suspenders, Miles? That plug’s fine — you spotted it this morning. My tape doesn’t quit.'),
-        n('8:00. The star hums on. I put the spare back where Dad will never know it moved.'),
+        n('I dig a spare bulb out of Dad’s garage drawer and run it out to the porch.'),
+        v('d0009-bulb'),
+        say('vega', 'Belt and suspenders, Miles? That star’s fine — you spotted the plug this morning. My tape doesn’t quit.'),
+        n('8:00. The star hums on. I put the bulb back where Dad will never know it moved.'),
       ], [stat('energy', -4), stat('friend.vega', 1), flag('starLit'), flag('vegaRecognized')],
       false, 'It wasn’t going to fail — the morning repair held.',
       { when: { flag: 'plugRepaired' }, art: lit('vega') }),
       out([
-        n('I get the spare adapter from Dad’s garage drawer. Behind the planter, the star’s plug is half out, prongs bent.'),
+        n('I get a spare bulb from Dad’s garage drawer.'),
+        v('d0009-bulb'),
+        n('Dad follows me out. Behind the planter, the star’s plug is half out, prongs bent. The bulb was never the problem.'),
         say('dad', 'Huh. How’d you spot that?'),
         say('miles', 'It looked loose.'),
-        n('Dad swaps it in at 7:58. At 8:00 the star is still humming. Nobody but me knows it was supposed to die.'),
+        n('Dad swaps in a new plug at 7:58. At 8:00 the star is still humming. Nobody but me knows it was supposed to die.'),
       ], [stat('energy', -4), stat('skill.repair', 1), stat('trust.dad', 1), flag('starLit'), flag('starSaved')],
       true, 'Fixed two minutes before it failed.',
       { art: lit('dad') }),
@@ -1078,6 +1127,7 @@ const s0010: Slot = {
       options: [
         opt('stay', 'Five minutes with Mom', 'She’ll stay till I sleep', [
           out([
+            v('d0010-sit-mom'),
             say('mom', 'Is 2010 okay? Is it… better?'),
             say('miles', 'It’s louder. Everybody’s here.'),
             n('She stays until I pretend to be asleep. Then a little longer.'),
@@ -1087,6 +1137,7 @@ const s0010: Slot = {
         ]),
         opt('dad', 'Ask for Dad', 'Dad does the best voices', [
           out([
+            v('d0010-see-dad'),
             n('Mom calls down the stairs. Dad fills the doorway a minute later.'),
             say('dad', 'Long day, time traveler.', { knows: 'dad' }),
             say('dad', 'Heard you wanted the night shift.', { not: { knows: 'dad' } }),
@@ -1110,24 +1161,28 @@ const s0010: Slot = {
       options: [
         opt('stay', 'Five minutes with Mom', 'She’ll stay till I sleep', [
           out([
+            v('d0010-sit-mom'),
             say('mom', 'Big day for a sick day.'),
             n('She tucks the quilt the way I’d forgotten she did, edges under, like an envelope. She stays until I pretend to sleep.'),
           ], [stat('trust.mom', 1), stat('energy', 10), stat('bond.family', 1)],
           true, 'She stayed until you pretended.',
           { art: react('mom', [c('miles', 'bed', 'soft', 'relax', 'right'), c('mom', 'bed-side', 'soft', 'sit', 'left')]) }),
         ]),
-        opt('dad', 'Ask for Dad', 'Dad does the best voices', [
+        opt('dad', 'Call Dad back in', 'Dad does the best voices', [
           out([
-            n('Mom calls down the stairs. Dad fills the doorway a minute later.'),
-            say('dad', 'Long day, time traveler.', { knows: 'dad' }),
-            say('dad', 'Heard you wanted the night shift.', { not: { knows: 'dad' } }),
+            n('Dad says goodnight from the hall and starts down the stairs.'),
+            v('d0010-call-dad'),
+            n('He leans back into the doorway, one hand on the frame.'),
+            v('reply-dad-table', { chose: '0002', option: 'voicemail' }),
+            say('dad', 'Long day, time traveler.', { all: [{ knows: 'dad' }, { not: { chose: '0002', option: 'voicemail' } }] }),
+            say('dad', 'Night shift, bud?', { not: { knows: 'dad' } }),
             n('He tells the one about the raccoon in the furnace, with all the voices. I’d forgotten the voices.'),
           ], [stat('trust.dad', 1), stat('energy', 10), flag('dadBedtime')],
           true, 'The raccoon still has the best voice.',
           { art: react('dad', [c('miles', 'bed', 'laugh', 'relax', 'right'), c('dad', 'doorway', 'laugh', 'lean', 'left')]) }),
         ]),
         opt('note', 'Write a private note', 'Tomorrow-me needs a plan', [
-          out(noteLines, [item('friday-note'), stat('energy', 5), flag('privateNote')],
+          out([v('d0010-note'), ...noteLines], [item('friday-note'), stat('energy', 5), flag('privateNote')],
             true, 'A plan, in flashlight pencil.',
             { art: react('miles', [c('miles', 'desk', 'thinking', 'write', 'left')], { props: ['flashlight', 'worksheet'] }), exhibit: 'friday-note' }),
         ]),

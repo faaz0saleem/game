@@ -20,6 +20,7 @@ import { esc } from './dom';
 import { exhibitHtml, pcScreen } from './screens';
 import { applySettings, loadSettings, reducedMotion, saveSettings, type Settings } from './settings';
 import { Stage } from './stage';
+import { cuesFor, VoicePlayer, type VoiceCue, type VoiceStatus } from '../voice/player';
 
 const SPEAKER: Record<string, string> = { ...PERSON_NAME, narrator: '', caption: '' };
 const PLAN = buildPlan();
@@ -39,6 +40,11 @@ export class App {
   private committing = false;
   private shownAt = 0;
   private lastDateCard = '';
+  readonly voice: VoicePlayer;
+  private voiceBar: HTMLElement;
+  private voiceHide = 0;
+  /** Set by a deliberate tap (choice, Next, Back). Restored screens stay silent. */
+  private autoSpeak = false;
 
   constructor(root: HTMLElement, kv?: KV) {
     const b = kv ? { kv, persistent: true } : browserKV();
@@ -60,6 +66,38 @@ export class App {
     this.stageWrap = root.querySelector('.stage-wrap')!;
     this.stage = new Stage(root.querySelector('.stage')!);
     this.panel = root.querySelector('.panel')!;
+    this.voiceBar = document.createElement('div');
+    this.voiceBar.className = 'voice-bar';
+    this.voiceBar.hidden = true;
+    this.voiceBar.setAttribute('role', 'region');
+    this.voiceBar.setAttribute('aria-label', 'Spoken line');
+    this.voiceBar.innerHTML = `<p class="vb-text" aria-live="polite"><span class="vb-who"></span><span class="vb-sub"></span><span class="vb-note"></span></p>
+      <div class="vb-ctl">
+        <button type="button" data-v="replay" aria-label="Replay line" title="Replay line">↻</button>
+        <button type="button" data-v="skip" aria-label="Skip voice" title="Skip">⏭</button>
+        <button type="button" data-v="mute" aria-label="Mute voices" title="Mute voices">🔇</button>
+      </div>`;
+    this.voiceBar.addEventListener('click', (e) => {
+      const v = (e.target as HTMLElement).closest('button')?.dataset.v;
+      if (v === 'replay') { this.voice.unlock(); this.voice.replay(); }
+      if (v === 'skip') this.voice.stop();
+      if (v === 'mute') this.setVoices(false);
+    });
+    // The bar docks at the top of the text panel (inserted when a line starts), so the art stays clear.
+    this.voice = new VoicePlayer({
+      line: (cue) => this.showVoiceLine(cue),
+      speaking: (who) => this.stageWrap.querySelectorAll<SVGGElement>('.actor').forEach((a) => a.classList.toggle('speaking', !!who && a.dataset.who === who)),
+      status: (st, cue) => this.voiceStatus(st, cue),
+    }, !this.settings.voices);
+    // Backgrounding, page hide and portal/host signals stop speech and any queued reply.
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.voice.stop(); });
+    window.addEventListener('pagehide', () => this.voice.stop());
+    window.addEventListener('message', (e) => {
+      const t = (e.data as { tdsy?: string } | null)?.tdsy;
+      if (t === 'pause') this.voice.stop();
+      if (t === 'mute') this.setVoices(false);
+      if (t === 'unmute') this.setVoices(true);
+    });
     document.addEventListener('keydown', (e) => this.onKey(e));
     (window as unknown as { __tdsy: App }).__tdsy = this;
   }
@@ -80,6 +118,7 @@ export class App {
   // ---------------------------------------------------------------- title
   renderTitle(): void {
     this.state = null;
+    this.voice.stop();
     this.root.classList.add('no-hud');
     this.meters.hidden = true;
     this.hud.innerHTML = '';
@@ -111,17 +150,30 @@ export class App {
         <button class="btn ghost" data-act="new-replay">Replay Friday (separate save)</button>
         <button class="btn ghost" data-act="settings">Settings</button>
       </div>
+      <button class="voice-toggle" data-act="voices" aria-pressed="${this.settings.voices}">${this.settings.voices ? '🔊 Voices on' : '🔇 Voices off'}</button>
       ${this.persistent ? '' : `<p class="credits">This browser blocks local storage, so progress lasts until you close the page.</p>`}
       <p class="credits">An original story. BTC closes: <a href="https://github.com/Maketocom/bitcoin-historical-returns" target="_blank" rel="noopener">Maketo</a>, CC BY 4.0. Offline after first load.</p>`;
     card.addEventListener('click', (e) => {
       const act = (e.target as HTMLElement).closest('button')?.dataset.act;
       if (!act) return;
       sfx.tap();
+      if (act === 'voices') {
+        this.setVoices(!this.settings.voices);
+        const b = card.querySelector<HTMLButtonElement>('[data-act="voices"]')!;
+        b.setAttribute('aria-pressed', String(this.settings.voices));
+        b.textContent = this.settings.voices ? '🔊 Voices on' : '🔇 Voices off';
+        return;
+      }
+      this.voice.unlock(); // Start/Resume is the gesture that lets speech play
       if (act === 'resume-main') this.resume('main');
       if (act === 'resume-replay') this.resume('replay');
       if (act === 'new-main') {
-        if (main && !confirm('Start a new life? Your main save will be replaced. (Replay saves are separate.)')) return;
-        this.begin('main');
+        if (!main) return this.begin('main');
+        // An in-page dialog: native confirm() is refused in sandboxed frames and some webviews.
+        const sheet = this.openSheet(`<h2>Start a new life?</h2>
+          <p>Your main save will be replaced. Replay saves are separate.</p>
+          <div class="btn-row" style="margin-top:12px"><button class="btn ghost" data-close>Keep my save</button><button class="btn" data-act="confirm-new">Start over</button></div>`);
+        sheet.querySelector('[data-act="confirm-new"]')!.addEventListener('click', () => { sheet.remove(); this.begin('main'); });
       }
       if (act === 'new-replay') this.begin('replay');
       if (act === 'settings') this.openSettings();
@@ -161,6 +213,8 @@ export class App {
     const s = this.state;
     if (!s) return this.renderTitle();
     this.renderHud();
+    this.voice.stop(); // navigation always silences the previous screen
+    if (s.phase !== 'prologue') this.root.querySelectorAll('.date-overlay').forEach((n) => n.remove());
     this.stageWrap.querySelectorAll('.monitor-tap,.stage-hit,.caption-bubble,.decision-tag').forEach((n) => n.remove());
     this.panel.classList.remove('tall');
     switch (s.phase) {
@@ -209,6 +263,7 @@ export class App {
     o.className = 'date-overlay';
     o.setAttribute('role', 'status');
     o.innerHTML = `<div class="inner"><div class="d">${esc(date)}</div><div class="p">${esc(place)}</div></div>`;
+    o.addEventListener('click', () => o.remove());
     this.root.appendChild(o);
     window.setTimeout(() => o.remove(), this.reduced ? 1200 : 1900);
   }
@@ -217,8 +272,9 @@ export class App {
     return lines.map((l, i) => {
       const sp = l.speaker ?? 'narrator';
       const who = SPEAKER[sp] ?? '';
-      const cls = sp === 'narrator' ? 'narrator' : sp === 'caption' ? 'caption' : 'speech';
-      return `<p class="line ${cls}${reveal ? ' reveal' : ''}" style="${reveal ? `animation-delay:${i * 260}ms` : ''}">${who ? `<span class="who">${esc(who)}</span>` : ''}${esc(l.text)}</p>`;
+      const cls = sp === 'narrator' ? 'narrator' : sp === 'caption' ? 'caption' : l.thought ? 'speech thought' : 'speech';
+      const label = who && l.thought ? `${who} (thought)` : who;
+      return `<p class="line ${cls}${l.voice ? ' voiced' : ''}${reveal ? ' reveal' : ''}"${l.voice ? ` data-voice="${esc(l.voice)}"` : ''} style="${reveal ? `animation-delay:${i * 260}ms` : ''}">${label ? `<span class="who">${esc(label)}</span>` : ''}${esc(l.text)}</p>`;
     }).join('');
   }
 
@@ -240,15 +296,19 @@ export class App {
         ${step === 0 ? `<button class="btn ghost" data-act="skip">Skip prologue</button>` : `<button class="btn ghost" data-act="back" aria-label="Previous line">Back</button>`}
         <button class="btn amber" data-act="next">${last ? 'Begin Friday' : 'Next'}</button>
       </div>
+      ${this.voiceCtlHtml(cuesFor([beat]))}
       <p class="sub-note" style="text-align:center;margin:8px 0 0">Prologue ${step + 1}/${PROLOGUE.length} · reading never counts as a decision</p>`;
     this.panel.onclick = (e) => {
       const act = (e.target as HTMLElement).closest('button')?.dataset.act;
       if (!act) return;
       sfx.tap();
-      if (act === 'next') this.prologueNext();
-      if (act === 'back') { s.prologueStep = Math.max(0, step - 1); this.save(); this.render(); }
+      if (this.voiceCtl(act, cuesFor([beat]))) return;
+      this.voice.unlock();
+      if (act === 'next') { this.autoSpeak = true; this.prologueNext(); }
+      if (act === 'back') { this.autoSpeak = true; s.prologueStep = Math.max(0, step - 1); this.save(); this.render(); }
       if (act === 'skip') { s.prologueStep = PROLOGUE.length; this.prologueNext(); }
     };
+    this.speakIfAsked(cuesFor([beat]));
     this.focusPrimary();
   }
 
@@ -283,6 +343,8 @@ export class App {
       <p class="prompt" id="prompt">${esc(v.prompt)}</p>
       <ol class="choices" aria-labelledby="prompt">${scene.options.map((o, i) => `<li>${this.choiceHtml(o, i)}</li>`).join('')}</ol>`;
     this.bindChoices(this.panel, scene.options);
+    if (this.settings.voices) this.voice.prefetch(scene.options.flatMap((o) => cuesFor(o.source.outcomes.flatMap((x) => x.lines))));
+    this.autoSpeak = false;
     this.shownAt = performance.now();
     this.committing = false;
     this.panel.scrollTop = 0;
@@ -308,6 +370,7 @@ export class App {
     const s = this.state;
     if (!s || s.phase !== 'scene' || this.committing) return;
     this.committing = true;
+    this.voice.unlock(); // inside the tap, before any await
     document.querySelectorAll<HTMLButtonElement>('button.choice').forEach((b) => {
       b.setAttribute('aria-disabled', 'true');
       if (b.dataset.option === optionId) b.classList.add('chosen');
@@ -321,6 +384,7 @@ export class App {
     }
     this.state = r.state;
     this.save(); // one write: choice, ledger, journal, callbacks, result, phase
+    this.autoSpeak = true; // speech is presentation only; the commit above is already final
     if (r.result.txns.some((t) => t.kind === 'buy' || (t.kind === 'cash' && t.cents > 0))) sfx.coin(); else sfx.tap();
     document.querySelector('.pc-overlay')?.remove();
     window.setTimeout(() => this.render(), this.reduced ? 0 : 140);
@@ -373,12 +437,16 @@ export class App {
         ${this.analyticsHtml()}
         <p class="sub-note">Time on this decision: ${secs}s · pacing budget for a ${r.kind} decision: ${budget}s. Read at your own speed.</p>
       </details>
+      ${this.voiceCtlHtml(cuesFor(r.lines))}
       <div class="sticky-foot"><button class="btn amber" data-act="continue">${isLast ? 'End of Friday' : 'Continue'}</button></div>`;
+    const cues = cuesFor(r.lines);
     this.panel.onclick = (e) => {
       const act = (e.target as HTMLElement).closest('button')?.dataset.act;
+      if (act && this.voiceCtl(act, cues)) return;
       if (act === 'continue') this.continue();
     };
     this.panel.scrollTop = 0;
+    this.speakIfAsked(cues);
     this.focusPrimary();
   }
 
@@ -522,6 +590,77 @@ export class App {
       if (act === 'summary') this.openSheet(`${this.summaryHtml()}<div class="btn-row" style="margin-top:12px"><button class="btn" data-close>Close</button></div>`);
     };
     this.focusPrimary();
+  }
+
+  // ---------------------------------------------------------------- voices
+  private setVoices(on: boolean): void {
+    this.settings.voices = on;
+    saveSettings(this.kv, this.settings);
+    this.voice.setMuted(!on);
+    if (on) this.voice.unlock();
+    this.panel.querySelectorAll<HTMLButtonElement>('[data-act="voice-mute"]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(!on));
+      b.textContent = on ? '🔊 Voices on' : '🔇 Voices off';
+    });
+  }
+
+  /** Controls under a screen that has spoken lines. Subtitles are always the panel text. */
+  private voiceCtlHtml(cues: VoiceCue[]): string {
+    if (!cues.length) return '';
+    return `<div class="voice-ctl">
+      <button class="btn small ghost" data-act="voice-play" aria-label="Replay voices from the start">▶ Replay</button>
+      <button class="btn small ghost" data-act="voice-mute" aria-pressed="${!this.settings.voices}">${this.settings.voices ? '🔊 Voices on' : '🔇 Voices off'}</button>
+    </div>`;
+  }
+
+  private voiceCtl(act: string, cues: VoiceCue[]): boolean {
+    if (act === 'voice-play') {
+      if (!this.settings.voices) this.setVoices(true);
+      this.voice.unlock();
+      this.voice.play(cues);
+      return true;
+    }
+    if (act === 'voice-mute') { this.setVoices(!this.settings.voices); return true; }
+    return false;
+  }
+
+  private speakIfAsked(cues: VoiceCue[]): void {
+    const go = this.autoSpeak;
+    this.autoSpeak = false;
+    if (go && this.settings.voices && cues.length) this.voice.play(cues);
+  }
+
+  private showVoiceLine(cue: VoiceCue): void {
+    window.clearTimeout(this.voiceHide);
+    const bar = this.voiceBar;
+    if (bar.parentElement !== this.panel) this.panel.prepend(bar);
+    bar.hidden = false;
+    bar.classList.toggle('thought', cue.thought);
+    bar.dataset.status = 'loading';
+    bar.querySelector('.vb-who')!.textContent = cue.speaker;
+    bar.querySelector('.vb-sub')!.textContent = cue.subtitle;
+    bar.querySelector('.vb-note')!.textContent = '';
+    this.panel.querySelectorAll('.line.voiced').forEach((p) => p.classList.toggle('speaking', (p as HTMLElement).dataset.voice === cue.id));
+  }
+
+  private voiceStatus(st: VoiceStatus, cue: VoiceCue | null): void {
+    const bar = this.voiceBar;
+    bar.dataset.status = st;
+    const note = bar.querySelector('.vb-note')!;
+    if (st === 'blocked') note.textContent = ' · tap ↻ to play';
+    if (st === 'missing') note.textContent = ' · audio unavailable';
+    if (st === 'stopped') {
+      window.clearTimeout(this.voiceHide);
+      bar.hidden = true;
+      this.panel.querySelectorAll('.line.speaking').forEach((p) => p.classList.remove('speaking'));
+    }
+    if (st === 'ended' && cue) {
+      window.clearTimeout(this.voiceHide);
+      this.voiceHide = window.setTimeout(() => {
+        bar.hidden = true;
+        this.panel.querySelectorAll('.line.speaking').forEach((p) => p.classList.remove('speaking'));
+      }, 1400);
+    }
   }
 
   // ---------------------------------------------------------------- stage helpers
@@ -690,7 +829,8 @@ export class App {
       <h3>Text size</h3>${seg('textScale', [['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Larger'], ['1.5', 'Largest']], String(s.textScale))}
       <h3>Motion</h3>${seg('motion', [['system', 'Follow device'], ['reduced', 'Reduced'], ['full', 'Full']], s.motion)}
       <h3>Sound</h3>${seg('sound', [['on', 'On'], ['off', 'Muted']], s.sound ? 'on' : 'off')}
-      <p class="sub-note">Every sound has an on-screen caption.</p>
+      <h3>Voices</h3>${seg('voices', [['on', 'On'], ['off', 'Off']], s.voices ? 'on' : 'off')}
+      <p class="sub-note">Every sound has an on-screen caption, and every spoken line keeps its subtitle.</p>
       <h3>Meters under the date card</h3>${seg('meters', [['on', 'Show'], ['off', 'Hide']], s.meters ? 'on' : 'off')}
       <div class="btn-row" style="margin-top:14px"><button class="btn" data-close>Done</button></div>`);
     sheet.addEventListener('click', (e) => {
@@ -701,6 +841,7 @@ export class App {
       if (k === 'motion') s.motion = v as Settings['motion'];
       if (k === 'sound') { s.sound = v === 'on'; setSound(s.sound); }
       if (k === 'meters') s.meters = v === 'on';
+      if (k === 'voices') this.setVoices(v === 'on');
       saveSettings(this.kv, s);
       applySettings(s);
       b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

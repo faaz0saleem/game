@@ -4,11 +4,13 @@ export interface Settings {
   textScale: number; // 1, 1.15, 1.3, 1.5
   motion: 'system' | 'reduced' | 'full';
   sound: boolean;
+  /** Character voices (subtitles always stay available). */
+  voices: boolean;
   meters: boolean;
 }
 
 const KEY = 'tdsy:settings';
-const DEFAULTS: Settings = { textScale: 1, motion: 'system', sound: true, meters: true };
+const DEFAULTS: Settings = { textScale: 1, motion: 'system', sound: true, voices: true, meters: true };
 
 export function loadSettings(kv: KV): Settings {
   try {

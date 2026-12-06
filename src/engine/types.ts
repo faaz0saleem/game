@@ -100,6 +100,10 @@ export interface ArtCue {
 export interface Line {
   speaker?: PersonId | 'narrator' | 'caption';
   text: string;
+  /** Stable voice-line id; the text is then the clip's subtitle, verbatim. */
+  voice?: string;
+  /** Inner voice: shown as a thought, spoken with the character's mouth still. */
+  thought?: boolean;
   /** Shown only when this holds against the pre-choice state. */
   when?: Condition;
   art?: Partial<ArtCue>;
